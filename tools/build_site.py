@@ -19,6 +19,17 @@ css=s[head_end+7:st_end]
 body=s[st_end+8:sc[0][0]]+s[sc[0][2]+9:sc[1][0]]
 body=body+s[sc[1][2]+9:sc[2][0]]+s[sc[3][2]+9:sc[4][0]]
 body=re.sub(r'Arquivo gerado em [^<]*</p>','<span id="lc-ger"></span> Atualizado todo dia às 11h com a lista pública da Caixa.</p>',body)
+js+=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'export.js')).read()
+BLOCO='''<section class="lc-sec" id="baixar"><div class="lc-sec-h"><div><span class="lc-eyebrow"><svg class="lc-ico" aria-hidden="true"><use href="#lc-i-livro"/></svg>Levar para outro lugar</span><h2 class="lc-h2">Baixar os dados</h2><p class="lc-hint">Para abrir no Excel, guardar a página ou analisar com outra IA (ChatGPT, Gemini, Claude). Os arquivos saem com a reforma escolhida acima.</p></div></div>
+<div class="lc-op-acts" style="flex-wrap:wrap;gap:10px">
+<a class="lc-btn lc-btn--primary" href="leilao-caixa.html" download>Página completa (HTML)</a>
+<button class="lc-btn lc-btn--ghost" type="button" data-baixar="ia">Texto para IA (.md)</button>
+<button class="lc-btn lc-btn--ghost" type="button" data-baixar="copiar">Copiar texto para IA</button>
+<button class="lc-btn lc-btn--ghost" type="button" data-baixar="csv">Planilha (CSV)</button>
+<button class="lc-btn lc-btn--ghost" type="button" data-baixar="json">Dados (JSON)</button>
+</div></section>
+'''
+body=body.replace('<!-- ============ MÉTODO ============ -->',BLOCO+'<!-- ============ MÉTODO ============ -->',1)
 mjs=subprocess.run(ES+['--minify','--loader=js','--line-limit=300'],input=js,capture_output=True,text=True,check=True).stdout
 mcss=subprocess.run(ES+['--minify','--loader=css','--line-limit=300'],input=css,capture_output=True,text=True,check=True).stdout
 head=s[:head_end]
@@ -39,3 +50,4 @@ datajs=brk(datajs)
 os.makedirs(out,exist_ok=True)
 for n,c in [('index.html',idx),('app.js',mjs),('style.css',mcss),('data.js',datajs)]:
     open(os.path.join(out,n),'w').write(c); print(n,len(c.encode()))
+import shutil; shutil.copy(src,os.path.join(out,'leilao-caixa.html'))
