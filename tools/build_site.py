@@ -29,6 +29,27 @@ BLOCO='''<section class="lc-sec" id="baixar"><div class="lc-sec-h"><div><span cl
 <button class="lc-btn lc-btn--ghost" type="button" data-baixar="json">Dados (JSON)</button>
 </div></section>
 '''
+CANTO='''<style>
+.lc-dl{position:fixed;top:12px;right:12px;z-index:50;font-family:var(--font-anthropic-sans,system-ui,sans-serif)}
+.lc-dl>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#1b1b19;color:#fff;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lc-dl>summary::-webkit-details-marker{display:none}
+.lc-dl>summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lc-dl-m{position:absolute;right:0;top:calc(100% + 8px);min-width:240px;background:var(--color-bg,#fff);border:1px solid var(--color-border-line,#e7e4dc);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.lc-dl-m a,.lc-dl-m button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;font-size:14px;color:var(--color-fg,#1b1b19)}
+.lc-dl-m a:hover,.lc-dl-m button:hover{background:var(--color-panel,#f5f3ee)}
+.lc-dl-m small{display:block;color:var(--color-fg-muted,#6b6a64);font-size:12px;margin-top:2px}
+@media (max-width:600px){.lc-dl{top:8px;right:8px}.lc-dl>summary{padding:8px 12px;font-size:13px}}
+</style>
+<details class="lc-dl" id="lc-dl"><summary><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar</summary>
+<div class="lc-dl-m">
+<a href="leilao-caixa.html" download>Página completa (HTML)<small>Abre sem internet; para mandar no WhatsApp</small></a>
+<button type="button" data-baixar="copiar">Copiar texto para IA<small>Cole no ChatGPT, Gemini ou Claude</small></button>
+<button type="button" data-baixar="ia">Texto para IA (.md)<small>Arquivo para anexar na IA</small></button>
+<button type="button" data-baixar="csv">Planilha (CSV)<small>Excel ou Google Planilhas</small></button>
+<button type="button" data-baixar="json">Dados (JSON)</button>
+</div></details>
+'''
+body=body.replace('<div id="dash-root">','<div id="dash-root">'+CANTO,1)
 body=body.replace('<!-- ============ MÉTODO ============ -->',BLOCO+'<!-- ============ MÉTODO ============ -->',1)
 mjs=subprocess.run(ES+['--minify','--loader=js','--line-limit=300'],input=js,capture_output=True,text=True,check=True).stdout
 mcss=subprocess.run(ES+['--minify','--loader=css','--line-limit=300'],input=css,capture_output=True,text=True,check=True).stdout

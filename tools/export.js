@@ -28,3 +28,4 @@
     if(k==="csv")baixar(arq("csv"),"text/csv",csv());else if(k==="json")baixar(arq("json"),"application/json",json());else if(k==="ia")baixar(arq("md"),"text/markdown",texto());
     else if(k==="copiar"){const t=texto();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{const o=b.textContent;b.textContent="Copiado!";setTimeout(()=>b.textContent=o,1800)}).catch(()=>baixar(arq("md"),"text/markdown",t))}});
 })();
+document.addEventListener("click",e=>{const d=document.getElementById("lc-dl");if(!d||!d.open)return;if(!d.contains(e.target)||e.target.closest("[data-baixar],a"))setTimeout(()=>{if(!e.target.closest('[data-baixar="copiar"]'))d.open=false},50)});

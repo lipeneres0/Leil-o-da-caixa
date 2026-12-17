@@ -180,4 +180,5 @@ l),/[";\n]/.test(l)?'"'+l.replace(/"/g,'""')+'"':l),v=l=>typeof l=="number"?Stri
 `,p+="- Endere\xE7o: "+(o.endereco||"\u2014")+" \xB7 im\xF3vel n\xBA "+o.imovel+" \xB7 "+(o.link||"")+`
 
 `}),p}document.addEventListener("click",i=>{const v=i.target.closest("[data-baixar]");if(!v)return;const l=v.getAttribute("data-baixar");if(l==="csv")r(e("csv"),"text/csv",d());else if(l==="json")r(e("json"),"application/json",c());else if(l==="ia")r(e("md"),"text/markdown",_());else if(l==="copiar"){
-const p=_();(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{const o=v.textContent;v.textContent="Copiado!",setTimeout(()=>v.textContent=o,1800)}).catch(()=>r(e("md"),"text/markdown",p))}})})();
+const p=_();(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{const o=v.textContent;v.textContent="Copiado!",setTimeout(()=>v.textContent=o,1800)}).catch(()=>r(e("md"),"text/markdown",p))}})})(),document.addEventListener("click",a=>{const t=document.getElementById("lc\
+-dl");!t||!t.open||(!t.contains(a.target)||a.target.closest("[data-baixar],a"))&&setTimeout(()=>{a.target.closest('[data-baixar="copiar"]')||(t.open=!1)},50)});
